@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- Configuración básica de caracteres y adaptación a pantallas móviles -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Distrito Urbano: tienda online de indumentaria urbana, remeras, pantalones, camperas y accesorios."
+    />
+    <meta
+      name="keywords"
+      content="ropa urbana, indumentaria, remeras, pantalones, camperas, accesorios"
+    />
+    <meta name="author" content="Distrito Urbano" />
+    <meta name="theme-color" content="#111111" />
+
+    <title>Distrito Urbano | Indumentaria</title>
+
+    <!-- Tipografía Poppins desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos de Bootstrap y hoja propia -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Script principal cargado con defer para esperar al HTML -->
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- ENCABEZADO Y MENÚ DE NAVEGACIÓN -->
+    <header class="encabezado">
+      <div class="header-container">
+        <!-- Logo y nombre de la marca -->
+        <a href="#inicio" class="marca">
+          <img
+            src="Logo.jpg"
+            alt="Logo oficial de Distrito Urbano"
+            class="logo-img"
+          />
+          <h1>Distrito <span>Urbano</span></h1>
+        </a>
+
+        <!-- Botón hamburguesa para celulares -->
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+
+      <!-- Enlaces hacia las secciones de la página -->
+      <nav id="menu-principal" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link">Inicio</a></li>
+          <li><a href="#productos" class="nav-link">Catálogo</a></li>
+          <li>
+            <a href="#carrito-seccion" class="nav-link"
+              >Carrito (<span id="contador-carrito">0</span>)</a
+            >
+          </li>
+          <li><a href="#multimedia" class="nav-link">Lookbook</a></li>
+          <li><a href="#reseñas" class="nav-link">Reseñas</a></li>
+          <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- PORTADA DE INICIO -->
+      <section id="inicio" class="hero-section">
+        <div class="hero-content">
+          <p class="subtitulo">ESTILO URBANO · NUEVA TEMPORADA</p>
+          <h2>Vestí tu estilo.<br /><span>Marcá la diferencia.</span></h2>
+          <p>
+            Descubrí nuestra colección de indumentaria urbana y encontrá tu
+            próximo look.
+          </p>
+        </div>
+      </section>
+
+      <!-- CATÁLOGO DE PRODUCTOS -->
+      <section id="productos" class="seccion">
+        <div class="titulo-seccion">
+          <p class="subtitulo">NUESTRA COLECCIÓN</p>
+          <h2>Catálogo</h2>
+          <p>Elegí tus prendas favoritas, talle y cantidad.</p>
+        </div>
+
+        <!-- Buscador por texto y botones de filtro por categoría -->
+        <div class="herramientas-catalogo">
+          <input
+            type="search"
+            id="buscador"
+            placeholder="Buscar productos..."
+            aria-label="Buscar productos"
+          />
+
+          <div
+            id="filtros-catalogo"
+            class="filtros-catalogo"
+            role="group"
+            aria-label="Filtrar por categoría"
+          >
+            <button type="button" class="btn-filtro activo" data-filtro="todos">
+              Destacados
+            </button>
+            <button type="button" class="btn-filtro" data-filtro="pantalones">
+              Pantalones
+            </button>
+            <button type="button" class="btn-filtro" data-filtro="remeras">
+              Remeras
+            </button>
+            <button type="button" class="btn-filtro" data-filtro="accesorios">
+              Accesorios
+            </button>
+            <button type="button" class="btn-filtro" data-filtro="camperas">
+              Camperas
+            </button>
+          </div>
+        </div>
+
+        <!-- Mensaje de estado al cargar productos -->
+        <p
+          id="estado-productos"
+          class="estado-mensaje"
+          role="status"
+          aria-live="polite"
+        >
+          Cargando productos...
+        </p>
+
+        <!-- Aquí JavaScript inserta las tarjetas de productos -->
+        <div id="lista-productos" class="productos-grid"></div>
+      </section>
+
+      <!-- CARRITO Y SIMULADOR DE PAGO -->
+      <section id="carrito-seccion" class="seccion seccion-oscura">
+        <div class="titulo-seccion">
+          <p class="subtitulo">TUS ELECCIONES</p>
+          <h2>Mi carrito</h2>
+        </div>
+
+        <!-- Lista de productos agregados al carrito -->
+        <div id="contenido-carrito">
+          <p class="carrito-vacio">Tu carrito está vacío.</p>
+        </div>
+
+        <!-- Selección de medio de pago y cuotas -->
+        <div id="simulador-pago" class="simulador-pago">
+          <div class="campo-pago">
+            <label for="medio-pago">Medio de pago</label>
+            <select id="medio-pago" class="select-pago">
+              <option value="Tarjeta">Tarjeta</option>
+              <option value="Mercado Pago">Mercado Pago</option>
+              <option value="Efectivo">Efectivo</option>
+            </select>
+          </div>
+
+          <div id="grupo-cuotas" class="campo-pago">
+            <label for="cantidad-cuotas">Cuotas</label>
+            <select id="cantidad-cuotas" class="select-pago">
+              <option value="1">1 cuota sin interés</option>
+              <option value="3">3 cuotas sin interés</option>
+              <option value="6">6 cuotas</option>
+              <option value="12">12 cuotas</option>
+            </select>
+          </div>
+
+          <!-- Texto que muestra cuánto queda cada cuota -->
+          <p id="detalle-cuota" class="detalle-cuota"></p>
+        </div>
+
+        <!-- Resumen de totales y botones de acción -->
+        <div class="carrito-resumen">
+          <p>Subtotal: <strong id="subtotal">$0</strong></p>
+          <p>Envío: <strong>Gratis</strong></p>
+          <h3>Total: <span id="total-carrito">$0</span></h3>
+
+          <div class="carrito-botones">
+            <button type="button" id="btn-vaciar" class="btn-secundario">
+              Vaciar carrito
+            </button>
+
+            <button type="button" id="btn-comprar" class="btn-principal">
+              Finalizar compra
+            </button>
+          </div>
+
+          <!-- Mensajes al agregar o comprar -->
+          <p id="mensaje-compra" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- LOOKBOOK / GALERÍA DE INSPIRACIÓN -->
+      <section id="multimedia" class="seccion">
+        <div class="titulo-seccion">
+          <p class="subtitulo">INSPIRACIÓN</p>
+          <h2>Lookbook</h2>
+          <p>Ideas para combinar tu estilo.</p>
+        </div>
+
+        <div class="lookbook-grid">
+          <figure>
+            <img
+              src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=800"
+              alt="Conjunto de indumentaria urbana"
+            />
+            <figcaption>Estilo urbano</figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800"
+              alt="Moda urbana y casual"
+            />
+            <figcaption>Moda casual</figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800"
+              alt="Inspiración de moda"
+            />
+            <figcaption>Nueva temporada</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- RESEÑAS Y COMENTARIOS DE CLIENTES -->
+      <section id="reseñas" class="seccion seccion-oscura">
+        <div class="titulo-seccion">
+          <p class="subtitulo">OPINIONES</p>
+          <h2>Reseñas de clientes</h2>
+        </div>
+
+        <!-- Tarjetas principales de reseñas -->
+        <div class="reseñas-grid">
+          <article class="reseña">
+            <div class="estrellas">★★★★★</div>
+            <p>"Excelente calidad y muy buena atención. Volvería a comprar."</p>
+            <h3>Florencia Díaz</h3>
+          </article>
+
+          <article class="reseña">
+            <div class="estrellas">★★★★★</div>
+            <p>
+              "Me encantó la ropa y los diseños. Todo llegó en perfecto estado."
+            </p>
+            <h3>Mateo Rossi</h3>
+          </article>
+
+          <article class="reseña">
+            <div class="estrellas">★★★★★</div>
+            <p>"Muy buena experiencia. Encontré exactamente lo que buscaba."</p>
+            <h3>Julieta Vega</h3>
+          </article>
+        </div>
+
+        <!-- Formulario compacto para dejar un comentario -->
+        <form id="formulario-reseña" class="formulario-reseña">
+          <h3>Dejá tu comentario</h3>
+
+          <div class="fila-reseña">
+            <div class="campo">
+              <label for="nombre-reseña">Tu nombre</label>
+              <input
+                type="text"
+                id="nombre-reseña"
+                required
+                minlength="2"
+                maxlength="60"
+                placeholder="Ej: Lucía Gómez"
+              />
+            </div>
+
+            <div class="campo">
+              <label for="estrellas-reseña">Calificación</label>
+              <select id="estrellas-reseña" class="select-pago">
+                <option value="5">★★★★★ (5)</option>
+                <option value="4">★★★★☆ (4)</option>
+                <option value="3">★★★☆☆ (3)</option>
+                <option value="2">★★☆☆☆ (2)</option>
+                <option value="1">★☆☆☆☆ (1)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="comentario-reseña">Comentario</label>
+            <textarea
+              id="comentario-reseña"
+              rows="2"
+              required
+              minlength="5"
+              maxlength="300"
+              placeholder="Contanos qué te pareció la ropa o la tienda..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-principal">
+            Publicar comentario
+          </button>
+        </form>
+
+        <!-- Comentarios agregados por usuarios, uno debajo del otro -->
+        <div id="lista-reseñas" class="lista-reseñas-vertical"></div>
+      </section>
+
+      <!-- FORMULARIO DE CONTACTO -->
+      <section id="contacto" class="seccion">
+        <div class="titulo-seccion">
+          <p class="subtitulo">ESTAMOS PARA AYUDARTE</p>
+          <h2>Contacto</h2>
+          <p>Dejanos tu consulta y nos comunicaremos con vos.</p>
+        </div>
+
+        <form
+          id="formulario-contacto"
+          action="https://formspree.io/f/mvkaydqp"
+          method="POST"
+        >
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              required
+              minlength="3"
+              maxlength="80"
+            />
+          </div>
+
+          <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="campo">
+            <label for="asunto">Asunto</label>
+            <input
+              type="text"
+              id="asunto"
+              name="asunto"
+              required
+              maxlength="100"
+            />
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="5"
+              required
+              minlength="10"
+              maxlength="1000"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-principal">Enviar mensaje</button>
+          <p id="estado-formulario" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+      <h2>Distrito Urbano</h2>
+      <p>Indumentaria urbana para todos los días.</p>
+
+      <div class="redes-sociales">
+        <a
+          href="https://www.instagram.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Instagram</a
+        >
+        <a
+          href="https://www.tiktok.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >TikTok</a
+        >
+        <a
+          href="https://www.facebook.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Facebook</a
+        >
+      </div>
+
+      <p class="copyright">
+        © 2026 Distrito Urbano. Todos los derechos reservados.
+      </p>
+    </footer>
+  </body>
+</html>
